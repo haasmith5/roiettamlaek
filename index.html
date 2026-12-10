@@ -1,1 +1,27 @@
 
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#245c3a">
+<title>ร้อยเอ็ดตำแหลก | ส้มตำ & ของย่าง</title>
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<div class="top"><div class="topin"><div class="brand"><img class="logoImg" src="images/logo.jpg" alt="โลโก้ร้านร้อยเอ็ดตำแหลก" onerror="this.onerror=null;this.src='images/logo-placeholder.svg'"><div><strong>ร้อยเอ็ดตำแหลก</strong><small>ส้มตำ • ของย่าง • อาหารอีสาน</small></div></div><button class="cartpill" onclick="document.getElementById('order').scrollIntoView({behavior:'smooth'})">🛒 ตะกร้า <span id="count">0</span></button></div></div>
+<section class="hero"><div class="heroBox"><div class="heroText"><div class="eyebrow">แซ่บนัว สไตล์ร้อยเอ็ด</div><h1>ตำแหลกให้สุด<br>หยุดที่ความแซ่บ</h1><p>เลือกเมนู ปรับความเผ็ด แล้วสั่งได้ง่าย ๆ ผ่านมือถือ</p></div><img class="heroImg" src="images/cover.jpg" alt="ภาพหน้าปกร้านร้อยเอ็ดตำแหลก" onerror="this.onerror=null;this.src='images/cover-placeholder.svg'"></div></section>
+<main class="wrap">
+<div class="sectionhead"><h2>เมนูของเรา</h2><small>ราคาเริ่มต้น • ปรับได้ในโค้ด</small></div><div class="chips" id="filters"></div><div class="menu" id="menu"></div>
+<div class="sectionhead" id="order"><h2>🛒 สรุปรายการสั่งซื้อ</h2><small>ตรวจสอบก่อนส่งออเดอร์</small></div>
+<section class="panel"><div id="cart"><div class="empty">ยังไม่มีสินค้าในตะกร้า<br>เลือกเมนูที่ชอบได้เลยครับ</div></div><div class="totalrow"><span>ค่าอาหาร</span><b id="foodTotal">฿0</b></div><div class="totalrow"><span>ค่าจัดส่ง</span><b id="shipTotal">฿0</b></div><div class="totalrow grand"><span>ยอดสุทธิ</span><span id="grandTotal">฿0</span></div></section>
+<div class="sectionhead"><h2>ข้อมูลผู้สั่ง</h2></div><section class="panel">
+<div class="formgrid"><div class="field"><label for="cust">ชื่อลูกค้า *</label><input id="cust" placeholder="ชื่อผู้สั่ง"></div><div class="field"><label for="tel">เบอร์โทร *</label><input id="tel" inputmode="tel" placeholder="เบอร์โทรติดต่อ"></div></div>
+<div class="field"><label for="method">วิธีรับอาหาร</label><select id="method"><option value="pickup">รับเองที่ร้าน (ไม่คิดค่าส่ง)</option><option value="near">จัดส่งระยะใกล้ (20 บาท)</option><option value="far">จัดส่งระยะไกล (35 บาท)</option><option value="other">พื้นที่อื่น (คิดค่าส่งภายหลัง)</option></select><div class="hint">ค่าจัดส่งเป็นราคาเริ่มต้นตัวอย่าง เจ้าของร้านสามารถแก้ไขในโค้ดให้ตรงพื้นที่จริงได้</div></div>
+<div class="field" id="gpsField"><label>ตำแหน่งจัดส่ง (GPS)</label><div class="gpsrow"><button class="btn gps" type="button" id="gpsBtn">📍 ใช้ตำแหน่งปัจจุบัน</button><a class="gpslink" id="mapLink" href="#" target="_blank" rel="noopener" hidden>เปิดหมุดใน Google Maps</a></div><div class="gpsstatus" id="gpsStatus">กดปุ่มเพื่อแนบพิกัดให้ร้าน (ต้องอนุญาตตำแหน่ง)</div></div>
+<div class="field" id="addressField"><label for="address">ที่อยู่จัดส่ง / จุดนัดรับ</label><textarea id="address" rows="2" placeholder="บ้านเลขที่ หมู่บ้าน ถนน จุดสังเกต"></textarea></div>
+<div class="field"><label for="note">หมายเหตุเพิ่มเติม</label><textarea id="note" rows="2" placeholder="เช่น ไม่ใส่ผัก ไม่ใส่ปลาร้า แยกน้ำตำ"></textarea></div>
+<div class="actions"><button class="btn" id="lineBtn" disabled>ส่งออเดอร์ทาง LINE</button><button class="btn email wide" id="emailBtn" disabled>✉️ ส่งออเดอร์เข้าอีเมลร้าน</button><button class="btn excel" id="excelBtn" disabled>ดาวน์โหลด Excel</button></div>
+<div class="notice">LINE ร้าน: <b>2001_haadezuu</b><br>อีเมลรับออเดอร์: <b>sonthepsaenghwang5@gmail.com</b><br>LINE จะเปิดข้อความให้เลือกแชตและกดส่ง ส่วนอีเมลจะส่งผ่าน FormSubmit ซึ่งต้องยืนยันอีเมลร้านจากข้อความแรกก่อนจึงจะรับออเดอร์ได้</div>
+</section>
+<div class="sectionhead"><h2>สถานะคำสั่งซื้อ</h2></div><section class="panel"><div id="orderStatus" class="empty">เมื่อกดส่งออเดอร์ ระบบจะแสดงเลขคำสั่งซื้อและสถานะเริ่มต้นที่นี่</div><div class="statusbox" id="statusControl" hidden><div class="sub">สถานะออเดอร์นี้บนอุปกรณ์เครื่องนี้</div><div class="statuslabel" id="statusText">รอร้านยืนยัน</div><select id="statusSelect" aria-label="เปลี่ยนสถานะ"><option>รอร้านยืนยัน</option><option>รับออเดอร์แล้ว</option><option>กำลังปรุงอาหาร</option><option>กำลังจัดส่ง</option><option>พร้อมรับอาหาร</option><option>ส่งมอบแล้ว</option><option>ยกเลิก</option></select><div class="hint">หมายเหตุ: สถานะนี้เป็นตัวอย่างที่บันทึกไว้ในเบราว์เซอร์เครื่องนี้ ยังไม่ซิงก์กับเครื่องร้านหรือแจ้งลูกค้าอัตโนมัติ</div></div></section>
+<div class="foot">ร้อยเอ็ดตำแหลก • ขอบคุณที่อุดหนุนครับ 💚</div>
+</main>
+<script src="script.js" defer></script></body></html>
